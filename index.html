@@ -1,196 +1,119 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deepfake AI Lab ULTIMATE</title>
+<title>Deepfake AI Lab Ultimate</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{background:#010101;color:#fff;overflow-x:hidden}
-canvas{position:fixed;top:0;left:0;z-index:-1}
-
-header{padding:15px;text-align:center;background:linear-gradient(90deg,#00f0ff,#00ff88);color:#000;font-weight:600}
-nav{display:flex;justify-content:center;gap:20px;padding:10px;background:#040404}
-nav a{color:#00f0ff;cursor:pointer}
-
-section{padding:50px 20px;display:none;animation:fade 0.6s}
+body{background:#0a0a0a;color:#fff}
+nav{display:flex;justify-content:center;gap:20px;background:#111;padding:10px}
+nav a{cursor:pointer;color:#0ff}
+section{display:none;padding:40px}
 .active{display:block}
-
-@keyframes fade{from{opacity:0}to{opacity:1}}
-
-.hero{text-align:center;padding:80px 20px}
-.hero h1{font-size:3rem;background:linear-gradient(90deg,#00f0ff,#00ff88);-webkit-background-clip:text;color:transparent}
-
-button{padding:10px 20px;border:none;background:#00f0ff;color:#000;border-radius:6px;cursor:pointer}
+h1,h2{text-align:center;margin-bottom:20px}
+button{padding:10px 20px;background:#0ff;border:none;border-radius:5px;cursor:pointer}
 input{padding:10px;margin:5px;border-radius:5px;border:none}
-
-.progress{height:20px;background:#222;border-radius:10px;margin-top:10px}
-.progress-bar{height:100%;width:0;background:#00ff88;border-radius:10px;text-align:center}
-
-.terminal{background:#000;padding:15px;border-radius:10px;font-family:monospace;height:150px;overflow:auto;margin-top:10px}
-
-.graph{height:150px;background:linear-gradient(to top,#00ff88 50%,transparent 50%),linear-gradient(to top,#00f0ff 70%,transparent 70%);margin-top:15px;border-radius:10px}
-
-.toggle{position:absolute;top:10px;right:10px;cursor:pointer}
-
-footer{text-align:center;padding:20px;background:#040404}
+.card{background:#111;padding:20px;margin:10px;border-radius:10px}
+.progress{height:20px;background:#333;border-radius:10px;margin-top:10px}
+.progress-bar{height:100%;width:0;background:#0f0;border-radius:10px;text-align:center}
+.terminal{background:#000;padding:15px;margin-top:10px;height:120px;overflow:auto}
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 </style>
 </head>
-
-<body>
-
-<canvas id="bg"></canvas>
-
-<header>Deepfake AI Lab ULTIMATE 🚀</header>
-<div class="toggle" onclick="toggleMode()">🌙</div>
-
-<nav>
+<body><nav>
 <a onclick="show('home')">Home</a>
-<a onclick="show('detect')">Detect</a>
-<a onclick="show('dashboard')">Dashboard</a>
 <a onclick="show('login')">Login</a>
-</nav>
-
-<!-- HOME -->
-<section id="home" class="active">
-<div class="hero">
-<h1>AI Truth Engine</h1>
-<p>Ultimate Deepfake Detection Experience</p>
+<a onclick="show('detect')">Detection</a>
+<a onclick="show('dashboard')">Dashboard</a>
+</nav><!-- HOME --><section id="home" class="active">
+<h1>Deepfake AI Lab</h1>
+<div class="card">
+<h2>What are Deepfakes?</h2>
+<p>Deepfakes are AI-generated synthetic media where a person in an image or video is replaced with someone else's likeness using deep learning techniques.</p>
 </div>
-</section>
-
-<!-- LOGIN -->
-<section id="login">
-<h2>Login / Signup</h2>
-
+<div class="card">
+<h2>Why is it dangerous?</h2>
+<p>Deepfakes can be used for misinformation, scams, identity theft, and manipulation of public opinion.</p>
+</div>
+<div class="card">
+<h2>How detection works?</h2>
+<p>AI models analyze facial inconsistencies, lighting, blinking patterns, and pixel-level anomalies to detect fake content.</p>
+</div>
+</section><!-- LOGIN --><section id="login">
+<h1>Login / Signup</h1>
 <input id="email" placeholder="Email"><br>
 <input id="password" type="password" placeholder="Password"><br>
-
 <button onclick="signup()">Signup</button>
 <button onclick="login()">Login</button>
-
 <p id="msg"></p>
-</section>
-
-<!-- DETECT -->
-<section id="detect">
-<h2>Detection Engine</h2>
-
+</section><!-- DETECTION --><section id="detect">
+<h1>Deepfake Detection</h1>
 <input type="file"><br><br>
-<button onclick="detectFake()">Run AI</button>
-
-<div class="progress">
-<div class="progress-bar" id="bar">0%</div>
-</div>
-
+<button onclick="detectFake()">Analyze</button>
+<div class="progress"><div class="progress-bar" id="bar">0%</div></div>
 <div id="result"></div>
 <div class="terminal" id="terminal"></div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard">
-<h2>Analytics</h2>
-<div class="graph"></div>
-</section>
-
-<footer>Built for Innovation | Deepfake Awareness</footer>
-
-<script>
-
-// ROUTING
+</section><!-- DASHBOARD --><section id="dashboard">
+<h1>Dashboard</h1>
+<div class="dashboard">
+<div class="card">Total Scans: 120</div>
+<div class="card">Deepfakes Found: 34</div>
+<div class="card">Accuracy: 92%</div>
+</div>
+</section><script>
 function show(id){
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 }
 
-// DARK MODE
-function toggleMode(){
-document.body.classList.toggle('light');
-}
-
-// LOGIN SYSTEM
 function signup(){
 let email=document.getElementById("email").value;
 let pass=document.getElementById("password").value;
-
-if(email=="" || pass==""){
-document.getElementById("msg").innerText="Enter details";
-return;
-}
-
-localStorage.setItem("userEmail",email);
-localStorage.setItem("userPass",pass);
-
-document.getElementById("msg").innerText="Signup successful ✅";
+localStorage.setItem("email",email);
+localStorage.setItem("pass",pass);
+document.getElementById("msg").innerText="Signup success";
 }
 
 function login(){
 let email=document.getElementById("email").value;
 let pass=document.getElementById("password").value;
-
-let savedEmail=localStorage.getItem("userEmail");
-let savedPass=localStorage.getItem("userPass");
-
-if(email===savedEmail && pass===savedPass){
-document.getElementById("msg").innerText="Login successful 🎉";
-show('dashboard');
+if(email===localStorage.getItem("email") && pass===localStorage.getItem("pass")){
+document.getElementById("msg").innerText="Login success";
+show('detect');
 }else{
-document.getElementById("msg").innerText="Invalid credentials ❌";
+document.getElementById("msg").innerText="Invalid";
 }
 }
 
-// AI DETECTION
-function detectFake(){
+function fakeAPI(){
+return new Promise(resolve=>{
+setTimeout(()=>{
+let val=Math.floor(Math.random()*100);
+resolve({result: val>60?"fake":"real",confidence:val});
+},1500);
+});
+}
+
+async function detectFake(){
 let bar=document.getElementById('bar');
 let result=document.getElementById('result');
 let terminal=document.getElementById('terminal');
 
-let value=Math.floor(Math.random()*100);
+terminal.innerHTML="> Initializing AI...<br>> Processing...";
 
-bar.style.width=value+'%';
-bar.innerText=value+'%';
+let data=await fakeAPI();
 
-terminal.innerHTML="> Booting AI...<br>> Loading neural nets...<br>> Processing...";
+bar.style.width=data.confidence+"%";
+bar.innerText=data.confidence+"%";
 
-setTimeout(()=>{
-if(value>60){
-result.innerHTML="⚠️ Deepfake ("+value+"%)";
-terminal.innerHTML+="<br>> ALERT: Fake detected";
+if(data.result==='fake'){
+result.innerHTML="⚠️ Deepfake ("+data.confidence+"%)";
+terminal.innerHTML+="<br>> Fake detected";
 }else{
-result.innerHTML="✅ Real ("+(100-value)+"%)";
-terminal.innerHTML+="<br>> Status: Authentic";
+result.innerHTML="✅ Real ("+data.confidence+"%)";
+terminal.innerHTML+="<br>> Authentic";
 }
-},1200);
 }
-
-// PARTICLE BACKGROUND
-let c=document.getElementById('bg');
-let ctx=c.getContext('2d');
-c.width=window.innerWidth;
-c.height=window.innerHeight;
-
-let particles=[];
-for(let i=0;i<100;i++){
-particles.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2});
-}
-
-function draw(){
-ctx.clearRect(0,0,c.width,c.height);
-ctx.fillStyle="#00f0ff";
-particles.forEach(p=>{
-p.y+=0.5;
-if(p.y>c.height)p.y=0;
-ctx.beginPath();
-ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-ctx.fill();
-});
-requestAnimationFrame(draw);
-}
-draw();
-
-</script>
-
-</body>
-</html>>
+</script></body>
+</html>
