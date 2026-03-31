@@ -15,12 +15,14 @@ section{display:none;padding:50px 20px;animation:fade 0.5s}
 .active{display:block}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 h1{text-align:center;margin-bottom:20px}
+.card{background:rgba(255,255,255,0.05);padding:20px;margin:15px;border-radius:15px;backdrop-filter:blur(10px)}
 button{padding:10px 25px;background:linear-gradient(90deg,#0ff,#0f0);border:none;border-radius:6px;cursor:pointer}
 .upload{border:2px dashed #0ff;padding:20px;text-align:center;border-radius:10px}
 .preview{max-width:200px;margin-top:10px;border-radius:10px}
 .terminal{background:#000;padding:10px;margin-top:10px;height:150px;overflow:auto;font-family:monospace}
 canvas.chart{margin-top:10px;border-radius:10px}
 video{width:200px;border-radius:10px;margin-top:10px}
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
 </style>
 </head>
 <body>
@@ -29,17 +31,28 @@ video{width:200px;border-radius:10px;margin-top:10px}
 <a onclick="show('login')">Login</a>
 <a onclick="show('detect')">Detect</a>
 <a onclick="show('dashboard')">Dashboard</a>
-</nav><section id="home" class="active">
+</nav><!-- HOME WITH THEORY --><section id="home" class="active">
 <h1>Deepfake AI Lab GOD MODE</h1>
-<p style="text-align:center">Ultimate AI Detection Simulation Platform</p>
-</section><section id="login">
+<div class="card">
+<h2>What are Deepfakes?</h2>
+<p>Deepfakes are AI-generated synthetic media where faces, voices, or actions are manipulated using deep learning models.</p>
+</div>
+<div class="card">
+<h2>Why are they dangerous?</h2>
+<p>They can be used for scams, misinformation, political manipulation, and identity fraud.</p>
+</div>
+<div class="card">
+<h2>How detection works?</h2>
+<p>AI analyzes facial inconsistencies, unnatural blinking, lighting mismatches, and pixel-level artifacts.</p>
+</div>
+</section><!-- LOGIN --><section id="login">
 <h1>Login</h1>
 <input id="email" placeholder="Email"><br>
 <input id="pass" type="password" placeholder="Password"><br>
 <button onclick="signup()">Signup</button>
 <button onclick="login()">Login</button>
 <p id="msg"></p>
-</section><section id="detect">
+</section><!-- DETECT --><section id="detect">
 <h1>Detection Engine</h1>
 <div class="upload" onclick="file.click()">
 Click to upload
@@ -51,10 +64,16 @@ Click to upload
 
 <div class="terminal" id="terminal"></div>
 <canvas id="chart" class="chart" width="300" height="150"></canvas>
-</section><section id="dashboard">
+</section><!-- DASHBOARD FIXED --><section id="dashboard">
 <h1>Dashboard</h1>
-<p style="text-align:center">Live AI Stats Coming Soon</p>
+<div class="dashboard">
+<div class="card" id="total">Total Scans: 0</div>
+<div class="card" id="fake">Deepfakes Found: 0</div>
+<div class="card" id="accuracy">Accuracy: 0%</div>
+</div>
 </section><script>
+let total=0,fakeCount=0;
+
 function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 
 function signup(){localStorage.setItem('u',email.value);localStorage.setItem('p',pass.value);msg.innerText='Signup done';}
@@ -74,6 +93,16 @@ for(let s of steps){await new Promise(r=>setTimeout(r,400));terminal.innerHTML+=
 let data=await fakeAPI();
 terminal.innerHTML+='<br>> Result: '+data.r;
 
+// update dashboard
+total++;
+if(data.r==='fake') fakeCount++;
+let acc=Math.floor((fakeCount/total)*100);
+
+document.getElementById('total').innerText='Total Scans: '+total;
+document.getElementById('fake').innerText='Deepfakes Found: '+fakeCount;
+document.getElementById('accuracy').innerText='Detection Rate: '+acc+'%';
+
+// chart
 let ctx=chart.getContext('2d');
 ctx.clearRect(0,0,300,150);
 ctx.fillStyle='#0f0';ctx.fillRect(50,150-data.c,50,data.c);
