@@ -1,9 +1,14 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deepfake AI Lab PRO MAX+</title>
+<title>Deepfake AI Lab Ultimate</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{background:linear-gradient(135deg,#eef2ff,#e0f7fa);color:#111}
@@ -15,43 +20,68 @@ h1{text-align:center;margin-bottom:20px}
 .card{background:#fff;padding:20px;border-radius:12px;margin:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
 button{padding:10px 20px;background:#0077ff;color:#fff;border:none;border-radius:5px;cursor:pointer;margin:5px}
 .timeline-item{background:#fff;padding:10px;margin:5px;border-left:5px solid #0077ff}
+canvas{margin-top:20px;background:#fff;border-radius:10px}
 </style>
 </head>
-<body><nav>
+
+<body>
+
+<nav>
 <a onclick="show('home')">Home</a>
 <a onclick="show('login')">Login</a>
 <a onclick="show('detect')">Detect</a>
 <a onclick="show('dashboard')">Dashboard</a>
 <a onclick="logout()">Logout</a>
-</nav><section id="home" class="active">
+</nav>
+
+<section id="home" class="active">
 <h1>Deepfake AI Lab</h1>
 <div class="card">Deepfakes are AI-generated manipulated media.</div>
 <div class="card">They can spread misinformation and fraud.</div>
 <div class="card">Detection uses AI inconsistencies.</div>
-</section><section id="login">
+</section>
+
+<section id="login">
 <h1>Login</h1>
-<div class="card">Login allows secure session tracking and personalized analytics dashboard.</div>
+<div class="card">Login enables secure session and personalized analytics.</div>
 <input id="email" placeholder="Email"><br>
 <input id="pass" type="password" placeholder="Password"><br>
 <button onclick="signup()">Signup</button>
 <button onclick="login()">Login</button>
 <p id="msg"></p>
-</section><section id="detect">
+</section>
+
+<section id="detect">
 <h1>Detection</h1>
-<div class="card">Upload an image and our AI simulates deepfake detection using facial and pixel analysis.</div>
-<input type="file" id="file"><br><br>
+<div class="card">Upload image → AI simulates deepfake detection.</div>
+
+<input type="file" id="file" onchange="previewImage(event)">
+<img id="preview" style="max-width:200px;margin-top:10px">
+
+<br><br>
 <button onclick="detectFake()">Analyze</button>
+
 <div id="result"></div>
 <button onclick="show('dashboard')">Go to Dashboard →</button>
-</section><section id="dashboard">
+</section>
+
+<section id="dashboard">
 <h1>Dashboard</h1>
-<div class="card">This dashboard shows analytics of your detection history and AI performance.</div>
-<div class="card" id="stats">Stats loading...</div><canvas id="lineChart" width="400" height="200"></canvas> <canvas id="pieChart" width="400" height="200"></canvas>
+<div class="card">Analytics of detection results.</div>
+
+<div class="card" id="stats">Stats loading...</div>
+
+<canvas id="lineChart" width="400" height="200"></canvas>
+<canvas id="pieChart" width="400" height="200"></canvas>
 
 <h2>History</h2>
-<div id="timeline"></div><button onclick="downloadPDF()">Download PDF Report</button>
+<div id="timeline"></div>
 
-</section><script>
+<button onclick="downloadPDF()">Download PDF Report</button>
+</section>
+
+<script>
+
 let total=0,fakeCount=0;
 let history=[];
 
@@ -60,13 +90,17 @@ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 }
 
-function signup(){localStorage.setItem('u',email.value);localStorage.setItem('p',pass.value);msg.innerText='Signup done';}
+function signup(){
+localStorage.setItem('u',email.value);
+localStorage.setItem('p',pass.value);
+msg.innerText='Signup done';
+}
 
 function login(){
-if(email.value===localStorage.getItem('u')&&pass.value===localStorage.getItem('p')){
- sessionStorage.setItem('loggedIn',true);
- msg.innerText='Login success';
- show('detect');
+if(email.value===localStorage.getItem('u') && pass.value===localStorage.getItem('p')){
+sessionStorage.setItem('loggedIn',true);
+msg.innerText='Login success';
+show('detect');
 }else msg.innerText='Wrong';
 }
 
@@ -75,59 +109,114 @@ sessionStorage.removeItem('loggedIn');
 show('login');
 }
 
-function fakeAPI(){return new Promise(r=>setTimeout(()=>{
+function previewImage(e){
+preview.src=URL.createObjectURL(e.target.files[0]);
+}
+
+function fakeAPI(){
+return new Promise(r=>setTimeout(()=>{
 let v=Math.floor(Math.random()*100);
 r({c:v,r:v>60?'fake':'real'})
-},1000));}
+},1000));
+}
 
 async function detectFake(){
+
 let data=await fakeAPI();
 let result=data.r;
 
- total++;
- if(result==='fake') fakeCount++;
- let acc=Math.floor((fakeCount/total)*100);
+total++;
+if(result==='fake') fakeCount++;
 
- document.getElementById('stats').innerText=`Total: ${total} | Fake: ${fakeCount} | Accuracy: ${acc}%`;
+let acc=Math.floor((fakeCount/total)*100);
 
- history.push({res:result,conf:data.c});
+document.getElementById('stats').innerText =
+`Total: ${total} | Fake: ${fakeCount} | Accuracy: ${acc}%`;
 
- let tl=document.getElementById('timeline');
- tl.innerHTML='';
- history.forEach((h,i)=>{
- tl.innerHTML+=`<div class='timeline-item'>Scan ${i+1}: ${h.res} (${h.conf}%)</div>`;
- });
+history.push({res:result,conf:data.c});
 
- // line chart
- let ctx=document.getElementById('lineChart').getContext('2d');
- ctx.clearRect(0,0,400,200);
- ctx.beginPath();
- ctx.moveTo(0,200-history[0].conf);
- history.forEach((h,i)=>{
- ctx.lineTo(i*40,200-h.conf);
- });
- ctx.strokeStyle='#0077ff'; ctx.stroke();
+let tl=document.getElementById('timeline');
+tl.innerHTML='';
+history.forEach((h,i)=>{
+tl.innerHTML += `<div class='timeline-item'>Scan ${i+1}: ${h.res} (${h.conf}%)</div>`;
+});
 
- // pie chart
- let pctx=document.getElementById('pieChart').getContext('2d');
- pctx.clearRect(0,0,400,200);
- let fakeAngle=(fakeCount/total)*2*Math.PI;
- pctx.beginPath(); pctx.moveTo(100,100);
- pctx.arc(100,100,80,0,fakeAngle); pctx.fillStyle='#ff5252'; pctx.fill();
- pctx.beginPath(); pctx.moveTo(100,100);
- pctx.arc(100,100,80,fakeAngle,2*Math.PI); pctx.fillStyle='#4caf50'; pctx.fill();
+// LINE CHART
+let ctx=lineChart.getContext('2d');
+ctx.clearRect(0,0,400,200);
+ctx.beginPath();
+ctx.moveTo(0,200-history[0].conf);
+history.forEach((h,i)=>{
+ctx.lineTo(i*40,200-h.conf);
+});
+ctx.strokeStyle='#0077ff';
+ctx.stroke();
 
- document.getElementById('result').innerText=`Result: ${result} (${data.c}%)`;
+// PIE CHART IMPROVED
+let pctx = pieChart.getContext('2d');
+pctx.clearRect(0,0,400,200);
+
+let centerX = 200;
+let centerY = 100;
+let radius = 80;
+
+let fakePercent = total ? fakeCount/total : 0;
+let realPercent = 1 - fakePercent;
+
+let fakeAngle = fakePercent * 2 * Math.PI;
+
+pctx.beginPath();
+pctx.moveTo(centerX, centerY);
+pctx.arc(centerX, centerY, radius, 0, fakeAngle);
+pctx.fillStyle = '#ff5252';
+pctx.fill();
+
+pctx.beginPath();
+pctx.moveTo(centerX, centerY);
+pctx.arc(centerX, centerY, radius, fakeAngle, 2*Math.PI);
+pctx.fillStyle = '#4caf50';
+pctx.fill();
+
+pctx.fillStyle = "#000";
+pctx.font = "14px Poppins";
+pctx.fillText(`Fake: ${Math.round(fakePercent*100)}%`, 20, 20);
+pctx.fillText(`Real: ${Math.round(realPercent*100)}%`, 20, 40);
+
+document.getElementById('result').innerText =
+`Result: ${result} (${data.c}%)`;
 }
 
 function downloadPDF(){
-let text="Deepfake Report\n\n";
-history.forEach((h,i)=>{text+=`Scan ${i+1}: ${h.res} (${h.conf}%)\n`;});
-let blob=new Blob([text],{type:'application/pdf'});
-let a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='report.pdf';
-a.click();
+const { jsPDF } = window.jspdf;
+const doc = new jsPDF();
+
+doc.setFontSize(18);
+doc.setTextColor(0,102,255);
+doc.text("Deepfake AI Report",20,20);
+
+doc.setFontSize(12);
+doc.setTextColor(0);
+doc.text(`Total: ${total}`,20,40);
+doc.text(`Fake: ${fakeCount}`,20,50);
+
+let y=70;
+
+history.forEach((h,i)=>{
+doc.text(`Scan ${i+1}: ${h.res} (${h.conf}%)`,20,y);
+y+=10;
+});
+
+let img=document.getElementById("preview");
+if(img && img.src){
+doc.addPage();
+doc.text("Image",20,20);
+doc.addImage(img.src,'JPEG',20,30,150,100);
 }
-</script></body>
+
+doc.save("report.pdf");
+}
+
+</script>
+
+</body>
 </html>
