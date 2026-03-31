@@ -44,8 +44,19 @@ An advanced AI-powered Deepfake Detection Simulator with futuristic UI, webcam i
 ---
 
 📸 Screenshots
+## 📸 Screenshots
 
-(Add below after deployment 👇)
+### 🏠 Home
+![Home](home.jpg)
+
+### 🔐 Login
+![Login](login.jpg)
+
+### 🧠 Detection
+![Detection](detect.jpg)
+
+### 📊 Graph Output
+![Graph](dashboard.jpg)
 
 ---
 
