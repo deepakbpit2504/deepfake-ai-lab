@@ -61,8 +61,7 @@ An advanced AI-powered Deepfake Detection Simulator with futuristic UI, webcam i
 ---
 
 🚀 Live Demo
-
-👉 https://your-username.github.io/deepfake-ai-lab/
+https://deepakbpit2504.github.io/deepfake-ai-lab/
 
 ---
 
