@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepfake AI Lab ULTIMATE</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#010101;color:#fff;overflow-x:hidden}
+canvas{position:fixed;top:0;left:0;z-index:-1}
+header{padding:15px;text-align:center;background:linear-gradient(90deg,#00f0ff,#00ff88);color:#000;font-weight:600}
+nav{display:flex;justify-content:center;gap:20px;padding:10px;background:#040404}
+nav a{color:#00f0ff;cursor:pointer}
+section{padding:50px 20px;display:none;animation:fade 0.6s}
+.active{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero{text-align:center;padding:80px 20px}
+.hero h1{font-size:3rem;background:linear-gradient(90deg,#00f0ff,#00ff88);-webkit-background-clip:text;color:transparent}
+button{padding:10px 20px;border:none;background:#00f0ff;color:#000;border-radius:6px;cursor:pointer}
+input{padding:10px;margin:5px;border-radius:5px;border:none}
+.progress{height:20px;background:#222;border-radius:10px;margin-top:10px}
+.progress-bar{height:100%;width:0;background:#00ff88;border-radius:10px;text-align:center}
+.terminal{background:#000;padding:15px;border-radius:10px;font-family:monospace;height:150px;overflow:auto;margin-top:10px}
+.graph{height:150px;background:linear-gradient(to top,#00ff88 50%,transparent 50%),linear-gradient(to top,#00f0ff 70%,transparent 70%);margin-top:15px;border-radius:10px}
+.toggle{position:absolute;top:10px;right:10px;cursor:pointer}
+.light{background:#fff;color:#000}
+footer{text-align:center;padding:20px;background:#040404}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<header>Deepfake AI Lab ULTIMATE 🚀</header>
+<div class="toggle" onclick="toggleMode()">🌙</div>
+<nav>
+<a onclick="show('home')">Home</a>
+<a onclick="show('detect')">Detect</a>
+<a onclick="show('dashboard')">Dashboard</a>
+<a onclick="show('login')">Login</a>
+</nav><section id="home" class="active">
+<div class="hero">
+<h1>AI Truth Engine</h1>
+<p>Ultimate Deepfake Detection Experience</p>
+</div>
+</section><section id="login">
+<h2>Login / Signup</h2>
+<input placeholder="Email"><br>
+<input type="password" placeholder="Password"><br>
+<button>Login</button>
+<button>Signup</button>
+</section><section id="detect">
+<h2>Detection Engine</h2>
+<input type="file"><br><br>
+<button onclick="detectFake()">Run AI</button>
+<div class="progress"><div class="progress-bar" id="bar">0%</div></div>
+<div id="result"></div>
+<div class="terminal" id="terminal"></div>
+</section><section id="dashboard">
+<h2>Analytics</h2>
+<div class="graph"></div>
+</section><footer>Built for Innovation | Deepfake Awareness</footer><script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function toggleMode(){
+document.body.classList.toggle('light');
+}
+
+function detectFake(){
+let bar=document.getElementById('bar');
+let result=document.getElementById('result');
+let terminal=document.getElementById('terminal');
+let value=Math.floor(Math.random()*100);
+bar.style.width=value+'%';
+bar.innerText=value+'%';
+terminal.innerHTML='> Booting AI...<br>> Loading neural nets...<br>> Processing...';
+setTimeout(()=>{
+if(value>60){
+result.innerHTML='⚠️ Deepfake ('+value+'%)';
+terminal.innerHTML+='<br>> ALERT: Fake detected';
+}else{
+result.innerHTML='✅ Real ('+(100-value)+'%)';
+terminal.innerHTML+='<br>> Status: Authentic';
+}
+},1200);
+}
+
+// particle background
+let c=document.getElementById('bg');
+let ctx=c.getContext('2d');
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<100;i++){
+particles.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2});
+}
+function draw(){
+ctx.clearRect(0,0,c.width,c.height);
+ctx.fillStyle='#00f0ff';
+particles.forEach(p=>{
+p.y+=0.5;
+if(p.y>c.height)p.y=0;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+draw();
+</script></body>
+</html>
