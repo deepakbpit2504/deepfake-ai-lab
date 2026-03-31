@@ -2,118 +2,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deepfake AI Lab Ultimate</title>
+<title>Deepfake AI Lab GOD MODE</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{background:#0a0a0a;color:#fff}
-nav{display:flex;justify-content:center;gap:20px;background:#111;padding:10px}
-nav a{cursor:pointer;color:#0ff}
-section{display:none;padding:40px}
+body{background:#000;color:#fff;overflow-x:hidden}
+canvas.bg{position:fixed;top:0;left:0;z-index:-1}
+nav{display:flex;justify-content:center;gap:25px;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);padding:15px}
+nav a{cursor:pointer;color:#0ff;transition:0.3s}
+nav a:hover{color:#fff}
+section{display:none;padding:50px 20px;animation:fade 0.5s}
 .active{display:block}
-h1,h2{text-align:center;margin-bottom:20px}
-button{padding:10px 20px;background:#0ff;border:none;border-radius:5px;cursor:pointer}
-input{padding:10px;margin:5px;border-radius:5px;border:none}
-.card{background:#111;padding:20px;margin:10px;border-radius:10px}
-.progress{height:20px;background:#333;border-radius:10px;margin-top:10px}
-.progress-bar{height:100%;width:0;background:#0f0;border-radius:10px;text-align:center}
-.terminal{background:#000;padding:15px;margin-top:10px;height:120px;overflow:auto}
-.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h1{text-align:center;margin-bottom:20px}
+button{padding:10px 25px;background:linear-gradient(90deg,#0ff,#0f0);border:none;border-radius:6px;cursor:pointer}
+.upload{border:2px dashed #0ff;padding:20px;text-align:center;border-radius:10px}
+.preview{max-width:200px;margin-top:10px;border-radius:10px}
+.terminal{background:#000;padding:10px;margin-top:10px;height:150px;overflow:auto;font-family:monospace}
+canvas.chart{margin-top:10px;border-radius:10px}
+video{width:200px;border-radius:10px;margin-top:10px}
 </style>
 </head>
-<body><nav>
+<body>
+<canvas class="bg" id="bg"></canvas><nav>
 <a onclick="show('home')">Home</a>
 <a onclick="show('login')">Login</a>
-<a onclick="show('detect')">Detection</a>
+<a onclick="show('detect')">Detect</a>
 <a onclick="show('dashboard')">Dashboard</a>
-</nav><!-- HOME --><section id="home" class="active">
-<h1>Deepfake AI Lab</h1>
-<div class="card">
-<h2>What are Deepfakes?</h2>
-<p>Deepfakes are AI-generated synthetic media where a person in an image or video is replaced with someone else's likeness using deep learning techniques.</p>
-</div>
-<div class="card">
-<h2>Why is it dangerous?</h2>
-<p>Deepfakes can be used for misinformation, scams, identity theft, and manipulation of public opinion.</p>
-</div>
-<div class="card">
-<h2>How detection works?</h2>
-<p>AI models analyze facial inconsistencies, lighting, blinking patterns, and pixel-level anomalies to detect fake content.</p>
-</div>
-</section><!-- LOGIN --><section id="login">
-<h1>Login / Signup</h1>
+</nav><section id="home" class="active">
+<h1>Deepfake AI Lab GOD MODE</h1>
+<p style="text-align:center">Ultimate AI Detection Simulation Platform</p>
+</section><section id="login">
+<h1>Login</h1>
 <input id="email" placeholder="Email"><br>
-<input id="password" type="password" placeholder="Password"><br>
+<input id="pass" type="password" placeholder="Password"><br>
 <button onclick="signup()">Signup</button>
 <button onclick="login()">Login</button>
 <p id="msg"></p>
-</section><!-- DETECTION --><section id="detect">
-<h1>Deepfake Detection</h1>
-<input type="file"><br><br>
-<button onclick="detectFake()">Analyze</button>
-<div class="progress"><div class="progress-bar" id="bar">0%</div></div>
-<div id="result"></div>
+</section><section id="detect">
+<h1>Detection Engine</h1>
+<div class="upload" onclick="file.click()">
+Click to upload
+<input type="file" id="file" hidden onchange="previewImage(event)">
+<img id="preview" class="preview">
+</div><video id="cam" autoplay></video><br> <button onclick="startCam()">Use Camera</button>
+
+<br><br> <button onclick="detectFake()">Analyze</button>
+
 <div class="terminal" id="terminal"></div>
-</section><!-- DASHBOARD --><section id="dashboard">
+<canvas id="chart" class="chart" width="300" height="150"></canvas>
+</section><section id="dashboard">
 <h1>Dashboard</h1>
-<div class="dashboard">
-<div class="card">Total Scans: 120</div>
-<div class="card">Deepfakes Found: 34</div>
-<div class="card">Accuracy: 92%</div>
-</div>
+<p style="text-align:center">Live AI Stats Coming Soon</p>
 </section><script>
-function show(id){
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-}
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 
-function signup(){
-let email=document.getElementById("email").value;
-let pass=document.getElementById("password").value;
-localStorage.setItem("email",email);
-localStorage.setItem("pass",pass);
-document.getElementById("msg").innerText="Signup success";
-}
+function signup(){localStorage.setItem('u',email.value);localStorage.setItem('p',pass.value);msg.innerText='Signup done';}
+function login(){if(email.value===localStorage.getItem('u')&&pass.value===localStorage.getItem('p')){msg.innerText='Login success';show('detect');}else{msg.innerText='Wrong';}}
 
-function login(){
-let email=document.getElementById("email").value;
-let pass=document.getElementById("password").value;
-if(email===localStorage.getItem("email") && pass===localStorage.getItem("pass")){
-document.getElementById("msg").innerText="Login success";
-show('detect');
-}else{
-document.getElementById("msg").innerText="Invalid";
-}
-}
+function previewImage(e){preview.src=URL.createObjectURL(e.target.files[0]);}
 
-function fakeAPI(){
-return new Promise(resolve=>{
-setTimeout(()=>{
-let val=Math.floor(Math.random()*100);
-resolve({result: val>60?"fake":"real",confidence:val});
-},1500);
-});
-}
+function startCam(){navigator.mediaDevices.getUserMedia({video:true}).then(s=>cam.srcObject=s);}
+
+function fakeAPI(){return new Promise(r=>setTimeout(()=>{let v=Math.floor(Math.random()*100);r({c:v,r:v>60?'fake':'real'})},1500));}
 
 async function detectFake(){
-let bar=document.getElementById('bar');
-let result=document.getElementById('result');
-let terminal=document.getElementById('terminal');
-
-terminal.innerHTML="> Initializing AI...<br>> Processing...";
+terminal.innerHTML='> Booting AI...';
+let steps=['Loading model','Scanning face','Analyzing pixels'];
+for(let s of steps){await new Promise(r=>setTimeout(r,400));terminal.innerHTML+='<br>> '+s}
 
 let data=await fakeAPI();
+terminal.innerHTML+='<br>> Result: '+data.r;
 
-bar.style.width=data.confidence+"%";
-bar.innerText=data.confidence+"%";
+let ctx=chart.getContext('2d');
+ctx.clearRect(0,0,300,150);
+ctx.fillStyle='#0f0';ctx.fillRect(50,150-data.c,50,data.c);
+ctx.fillStyle='#0ff';ctx.fillRect(150,150-(100-data.c),50,(100-data.c));
+}
 
-if(data.result==='fake'){
-result.innerHTML="⚠️ Deepfake ("+data.confidence+"%)";
-terminal.innerHTML+="<br>> Fake detected";
-}else{
-result.innerHTML="✅ Real ("+data.confidence+"%)";
-terminal.innerHTML+="<br>> Authentic";
-}
-}
+// particle bg
+let c=document.getElementById('bg'),ctx=c.getContext('2d');
+c.width=window.innerWidth;c.height=window.innerHeight;
+let p=[];for(let i=0;i<120;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2});
+function draw(){ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#0ff';p.forEach(o=>{o.y+=0.5;if(o.y>c.height)o.y=0;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.28);ctx.fill()});requestAnimationFrame(draw)}
+draw();
 </script></body>
 </html>
